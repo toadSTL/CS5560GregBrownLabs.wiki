@@ -1,6 +1,7 @@
 # Lab 1: NLP and Word filtering on 10 unique publications abstracts #
 
 Team 3: Sea Lions
+
 Greg Brown
 
 ### Links ###
@@ -11,7 +12,131 @@ Greg Brown
 
 [Directory Including Output .txt Files](https://github.com/toadSTL/CS5560GregBrownLabs/tree/master/Lab1/Tutorial%203%20Source%20Code/SparkOpenIE_WordNET_LDA/data)
 
+### Objectives ###
+
+Obtain and report data statistics, basic NLP statistics (tokenization, lemmatization, ect), and statistics for word and medical word filtering.
+
 ### Code Explanation ###
+
+Ideally the content of the abstracts would be read by the program and the outputs would be to .txt files, however in an effort to accomplish the task and report back the statistics, I manually feed in the content of the abstracts to the following line of the Main.java program from ICP2:
+
+```Java
+String text = "";//<--Paste text there
+```
+Thankfully the contents of the abstracts were conveniently available after providing the PubMed IDs of the relevant publications as inputs to the RESTClientGet.java program.
+I added the following variables to this main program as well:
+
+```Java
+        int i = 0;
+        int n = 0, nn = 0, nns = 0;
+        String nStr = "", nnStr = "", nnsStr = "";
+        int v = 0, vb = 0, vbd = 0, vbp = 0, vbz = 0, vbn = 0;
+        String vStr = "", vbStr = "", vbdStr = "", vbpStr = "", vbzStr = "", vbnStr = "";
+        int in = 0, to = 0, ex = 0;
+        String inStr = "", toStr = "", exStr = "";
+        int dt = 0, wdt = 0;
+        String dtStr = "", wdtStr = "";
+        int cc = 0, cd = 0;
+        String ccStr = "", cdStr = "";
+        int jj = 0, jjr = 0;
+        String jjStr = "", jjrStr = "";
+        int rb = 0, rbr = 0;
+        String rbStr = "", rbrStr = "";
+        int prp = 0;
+        String prpStr = "", otherStr = "";
+        int other = 0;
+        int ner = 0;
+        String nerStr = "";
+```
+
+These variables accumulate the desired statistics about the content of the abstracts in the following segments of code.  After we obtain the 'POS' String we manually identify it, increment the appropriate index and add the 'word' String (or in case of verbs and nouns the 'lemma' String) to the appropriate output String, e.g. in case of a noun with POS tag 'NN' increment n and nn and add the noun to nStr and nnSTR.
+
+```Java
+                if(pos.equals("NN")||pos.equals("NNS")){
+                    n++;
+                    nStr += lemma + "\t";
+                    if(pos.equals("NN")){
+                        nn++;
+                        nnStr += word + "\t";
+                    }
+                    if(pos.equals("NNS")){
+                        nns++;
+                        nnsStr += word + "\t";
+                    }
+                }else if(pos.equals("VB")||pos.equals("VBD")||pos.equals("VBP")||pos.equals("VBZ")||pos.equals("VBN")){
+                    v++;
+                    vStr += lemma + "\t";
+                    if(pos.equals("VB")){
+                        vb++;
+                        vbStr += word + "\t";
+                    }
+                    if(pos.equals("VBD")){
+                        vbd++;
+                        vbdStr += word + "\t";
+                    }
+                    if(pos.equals("VBP")){
+                        vbp++;
+                        vbpStr += word + "\t";
+                    }
+                    if(pos.equals("VBZ")){
+                        vbz++;
+                        vbzStr += word + "\t";
+                    }
+                    if(pos.equals("VBN")){
+                        vbn++;
+                        vbnStr += word + "\t";
+                    }
+                }else if(pos.equals("IN")){
+                    in++;
+                    inStr += word + "\t";
+                }else if(pos.equals("TO")){
+                    to++;
+                    toStr += word + "\t";
+                }else if(pos.equals("EX")){
+                    ex++;
+                    exStr += word + "\t";
+                }else if(pos.equals("DT")){
+                    dt++;
+                    dtStr += word + "\t";
+                }else if(pos.equals("WDT")){
+                    wdt++;
+                    wdtStr += word + "\t";
+                }else if(pos.equals("CC")){
+                    cc++;
+                    ccStr += word + "\t";
+                }else if(pos.equals("CD")){
+                    cd++;
+                    cdStr += word + "\t";
+                }else if(pos.equals("JJ")){
+                    jj++;
+                    jjStr += word + "\t";
+                }else if(pos.equals("JJR")){
+                    jjr++;
+                    jjrStr += word + "\t";
+                }else if(pos.equals("RB")){
+                    rb++;
+                    rbStr += word + "\t";
+                }else if(pos.equals("RBR")){
+                    rbr++;
+                    rbrStr += word + "\t";
+                }else if(pos.equals("PRP")){
+                    prp++;
+                    prpStr += word + "\t";
+                }else{
+                    other++;
+                    otherStr += word + "\t";
+                }
+```
+
+And, once we get the Name Entity Resolution tag, if it is not blank, we increment ner and add the NER information to nerStr
+
+```Java
+if(!ne.equals("O")){
+                    ner++;
+                    nerStr += word + "-" + ne + "\t";
+                }
+```
+
 
 ### References ###
 Tutorial-II Source Code
