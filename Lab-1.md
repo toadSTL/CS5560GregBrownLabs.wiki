@@ -137,10 +137,72 @@ if(!ne.equals("O")){
                 }
 ```
 
+Finally we print out the statistics and specifics:
+
+```Java
+System.out.println("\n\nWord Count: " + i + "\n" +
+                        "Total Nouns: \t" + n + "\n" +
+                        "Total Verbs: \t" + v + "\n" +
+                        "NN: \t" + nn + "\n" +
+                        "NNS: \t" + nns + "\n" +
+                        "VB: \t" + vb + "\n" +
+                        "VBD: \t" + vbd + "\n" +
+                        "VBP: \t" + vbp + "\n" +
+                        "VBZ: \t" + vbz + "\n" +
+                        "VBN: \t" + vbn + "\n" +
+                        "IN: \t" + in + "\n" +
+                        "TO: \t" + to + "\n" +
+                        "EX: \t" + ex + "\n" +
+                        "DT: \t" + dt + "\n" +
+                        "WDT: \t" + wdt + "\n" +
+                        "CC: \t" + cc + "\n" +
+                        "CD: \t" + cd + "\n" +
+                        "JJ: \t" + jj + "\n" +
+                        "JJR: \t" + jjr + "\n" +
+                        "RB: \t" + rb + "\n" +
+                        "RBR: \t" + rbr + "\n" +
+                        "PRP: \t" + prp + "\n" +
+                        "other: \t" + other + "\n" +
+                        "NER: \t" + ner + "\n" +
+                        "\n\n");
+...
+            System.out.println("Verbs: \t" + vStr);
+            System.out.println("Nouns: \t" + nStr);
+            System.out.println("NN: \t" + nnStr);
+            System.out.println("NNS: \t" + nnsStr);
+            System.out.println("VB: \t" + vbStr);
+            System.out.println("VBD: \t" + vbdStr);
+            System.out.println("VBP: \t" + vbpStr);
+            System.out.println("VBZ: \t" + vbzStr);
+            System.out.println("VBN: \t" + vbnStr);
+            System.out.println("IN: \t" + inStr);
+            System.out.println("TO: \t" + toStr);
+            System.out.println("EX: \t" + exStr);
+            System.out.println("DT: \t" + dtStr);
+            System.out.println("WDT: \t" + wdtStr);
+            System.out.println("CC: \t" + ccStr);
+            System.out.println("CD: \t" + cdStr);
+            System.out.println("JJ: \t" + jjStr);
+            System.out.println("JJR: \t" + jjrStr);
+            System.out.println("RB: \t" + rbStr);
+            System.out.println("RBR: \t" + rbrStr);
+            System.out.println("PRP: \t" + prpStr);
+            System.out.println("OTHER: \t" + otherStr);
+            System.out.println("Name Entity Recognition: \t" + nerStr);
+```
+The statistics about the Triplets and Synonyms can be gotten from the output .txt files of SparkOpenIE.scala and WordNetSpark.scala respectively.  For further explanation see [ICP3](https://github.com/toadSTL/CS5560GregBrownICPSubmission/wiki/ICP3).
+
+Finally there is the AnnotateText.java fromt he Bioportal_API project.
+For the most part inputting the contents of the 
+
+
+### Conclusion ###
+Ultimately I would like to update the method of obtaining this information to automate the entry of the content of the abstracts as well as to output the desired statistics into one convenient location.  Nonetheless this Lab has show 
 
 ### References ###
-Tutorial-II Source Code
-Tutorial III Source Code
+Tutorial-II Source Code, ppt and lecture
+Tutorial III Source Code, ppt, and lecture
+Lab Assignment Guidelines, video, and in class discussion
 
 ### PubMed IDs ###
 * 30196424
